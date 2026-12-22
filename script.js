@@ -13,3 +13,8 @@ if (menuButton && nav) {
   }));
 }
 document.getElementById("year").textContent = new Date().getFullYear();
+
+const qty=document.getElementById("quantity");
+if(qty){qty.addEventListener("change",()=>{document.getElementById("quantity-value").textContent=qty.value;});}
+const checkoutForm=document.getElementById("checkout-form");
+if(checkoutForm){checkoutForm.addEventListener("submit",event=>{event.preventDefault();const box=document.getElementById("checkout-message");box.textContent="Thank you! This is only a checkout preview. No order has been placed and no personal details have been sent or stored. We will activate checkout after the final price, product pack size and payment process are confirmed.";box.classList.add("show");});}
